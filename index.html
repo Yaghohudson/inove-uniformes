@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INOVE Confecção e Estamparia — Uniformes Escolares e Corporativos</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo-inove.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="shared-header-slot"></div>
+
+  <!-- Hero Carousel -->
+  <section class="hero-section">
+    <div id="hero-slides" class="hero-slides"></div>
+    <button type="button" id="hero-prev" class="hero-nav-btn hero-prev" aria-label="Slide anterior">‹</button>
+    <button type="button" id="hero-next" class="hero-nav-btn hero-next" aria-label="Próximo slide">›</button>
+    <div id="hero-dots" class="hero-dots"></div>
+  </section>
+
+  <!-- Grade de Combos (3x2) -->
+  <section id="combos" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Kits e Ofertas Volta às Aulas &amp; Empresas</h2>
+        <a href="catalogo.html?esp=combos" class="section-link">ver todos os kits</a>
+      </div>
+      <div id="combos-grid" class="combo-grid"></div>
+    </div>
+  </section>
+
+  <!-- Volta às Aulas (Lançamentos) -->
+  <section id="lancamentos" class="section-block" style="padding-top:10px;">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Volta às Aulas • Linha Escolar</h2>
+        <a href="catalogo.html?esp=lancamentos" class="section-link">ver tudo</a>
+      </div>
+      <div id="grid-lancamentos" class="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- Banner Editorial Meio de Página -->
+  <section id="colecao-oasis" class="section-block" style="padding-top:10px;">
+    <div class="container" id="editorial-banner-slot"></div>
+  </section>
+
+  <!-- Mais Pedidos -->
+  <section id="mais-vendidos" class="section-block" style="padding-top:10px;">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Mais Pedidos (Escolas e Empresas)</h2>
+        <a href="catalogo.html?esp=mais-vendidos" class="section-link">ver tudo</a>
+      </div>
+      <div id="grid-mais-vendidos" class="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- 2 Banners de Categoria -->
+  <section class="section-block" style="padding-top:10px;">
+    <div class="container">
+      <div id="category-banners-slot" class="category-banners"></div>
+    </div>
+  </section>
+
+  <!-- Kits e Condições Especiais (Outlet / Lote) -->
+  <section id="outlet" class="section-block" style="padding-top:10px;">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Kits Promocionais e Lotes</h2>
+        <a href="catalogo.html?esp=outlet" class="section-link">ver tudo</a>
+      </div>
+      <div id="grid-outlet" class="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- Instagram Strip -->
+  <section class="insta-section">
+    <div class="container">
+      <div id="insta-heading" class="insta-heading">Acompanhe nossa produção no Instagram @inoveconfeccao</div>
+      <div id="insta-grid-slot" class="insta-grid"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter / Lista de Escolas -->
+  <section class="newsletter-bar">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div>
+          <div style="font-size:16px;font-weight:700;">Receba tabela para escolas e empresas</div>
+          <div style="font-size:13px;color:var(--text-muted);">Deixe seu e-mail para receber catálogo atualizado de Volta às Aulas e lotes corporativos</div>
+          <div id="newsletter-feedback" style="font-size:12px;color:var(--emerald-dark);font-weight:700;margin-top:4px;"></div>
+        </div>
+        <form id="newsletter-form" class="newsletter-form">
+          <input type="email" required placeholder="Seu E-mail" />
+          <button type="submit" class="btn-gold-pill">Receber Tabela</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="shared-footer-slot"></div>
+
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/pixel.js"></script>
+  <script src="assets/js/editor.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const cfg = window.StoreData.getConfig();
+      const prods = window.StoreData.getProducts();
+      const combos = window.StoreData.getCombos();
+
+      document.title = `${cfg.brandName} ${cfg.tagline || 'Confecção e Estamparia'} — Uniformes`;
+      const instaHead = document.getElementById('insta-heading');
+      if (instaHead) instaHead.textContent = `Acompanhe nossa produção no Instagram ${cfg.instagramHandle || '@inoveconfeccao'}`;
+
+      const slidesBox = document.getElementById('hero-slides');
+      const dotsBox = document.getElementById('hero-dots');
+      const heroSlides = cfg.heroSlides || [];
+      if (slidesBox && dotsBox) {
+        slidesBox.innerHTML = heroSlides
+          .map(
+            (s, i) => `
+          <div class="hero-slide ${i === 0 ? 'active' : ''} editable-media-wrap">
+            <img src="${s.image}" alt="${s.title}" class="hero-bg-img" />
+            <div class="hero-overlay"></div>
+            <div class="editor-media-overlay" style="justify-content:flex-end;align-items:flex-end;padding:24px;">
+              <button type="button" class="editor-pill-action" data-edit-hero-img="${i}">📷 Trocar foto do banner</button>
+            </div>
+            <div class="container">
+              <div class="hero-content">
+                <span class="hero-tag">${s.tag}</span>
+                <h1 class="hero-title">${s.title}
+                  <button type="button" class="editor-text-trigger" data-edit-hero-text="${i}">✏️ Editar texto</button>
+                </h1>
+                <p class="hero-subtitle">${s.subtitle}</p>
+                <div class="hero-cta-row">
+                  <a href="${s.ctaHref}" class="btn-sage-pill">${s.ctaText}</a>
+                  <a href="catalogo.html" class="btn-outline-pill">Ver Catálogo</a>
+                </div>
+              </div>
+            </div>
+          </div>`
+          )
+          .join('');
+
+        dotsBox.innerHTML = heroSlides
+          .map((_, i) => `<button type="button" class="hero-dot ${i === 0 ? 'active' : ''}" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`)
+          .join('');
+      }
+
+      const combosEl = document.getElementById('combos-grid');
+      if (combosEl) {
+        combosEl.innerHTML = combos
+          .map(
+            (c) => `
+          <a href="${c.targetHref || 'catalogo.html?esp=combos'}" class="combo-card ${c.tone}">
+            <div>
+              <div class="combo-kicker">${c.kicker}</div>
+              <div class="combo-name">${c.name}</div>
+              <div class="combo-price">${c.price}</div>
+            </div>
+            <div class="combo-cta">Ver oferta →</div>
+          </a>`
+          )
+          .join('');
+      }
+
+      const mapSection = {
+        'grid-lancamentos': 'lancamentos',
+        'grid-mais-vendidos': 'mais-vendidos',
+        'grid-outlet': 'outlet'
+      };
+      Object.entries(mapSection).forEach(([elId, sectionName]) => {
+        const container = document.getElementById(elId);
+        if (!container) return;
+        const list = prods.filter((p) => (p.sections || []).includes(sectionName)).slice(0, 4);
+        const addBtnHtml =
+          sectionName === 'lancamentos'
+            ? `<button type="button" class="editor-add-card" data-editor-add-product>
+                <span style="font-size:28px;line-height:1;">+</span>
+                <span>Adicionar Novo Uniforme</span>
+                <span style="font-size:12px;font-weight:500;color:var(--text-muted);">Suba fotos, preço e tamanhos</span>
+              </button>`
+            : '';
+        container.innerHTML = list.map(window.StoreApp.renderProductCard).join('') + addBtnHtml;
+      });
+
+      const edBox = document.getElementById('editorial-banner-slot');
+      const ed = cfg.editorialBanner;
+      if (edBox && ed) {
+        edBox.innerHTML = `
+          <div class="editorial-banner">
+            <div>
+              <span class="pill-badge lilac" style="margin-bottom:12px;">${ed.badge}</span>
+              <h2>${ed.title}
+                <button type="button" class="editor-text-trigger" data-edit-editorial-text="1">✏️ Editar texto</button>
+              </h2>
+              <p>${ed.subtitle}</p>
+              <div class="editorial-badges">
+                <span class="editorial-chip">Grade do 2 ao G3</span>
+                <span class="editorial-chip">Estamparia &amp; Bordado</span>
+                <span class="editorial-chip">Entrega na Escola</span>
+              </div>
+              <a href="landing.html" class="btn-sage-pill">SOLICITAR ORÇAMENTO</a>
+            </div>
+            <div class="editable-media-wrap" style="border-radius:var(--radius-md);overflow:hidden;aspect-ratio:16/10;border:1px solid var(--border);">
+              <img src="${ed.image}" alt="${ed.title}" style="width:100%;height:100%;object-fit:cover;" />
+              <div class="editor-media-overlay">
+                <button type="button" class="editor-pill-action" data-edit-editorial-img="1">📷 Trocar foto</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      const catSlot = document.getElementById('category-banners-slot');
+      if (catSlot && cfg.categoryBanners) {
+        catSlot.innerHTML = cfg.categoryBanners
+          .map(
+            (cb, idx) => `
+          <a href="${cb.href}" class="category-banner-card editable-media-wrap">
+            <img src="${cb.image}" alt="${cb.title}" />
+            <div class="category-banner-overlay"></div>
+            <div class="editor-media-overlay">
+              <button type="button" class="editor-pill-action" data-edit-cat-img="${idx}">📷 Trocar foto</button>
+            </div>
+            <div class="category-banner-text">
+              <h3>${cb.title}</h3>
+              <span>VER UNIFORMES</span>
+            </div>
+          </a>`
+          )
+          .join('');
+      }
+
+      const instaSlot = document.getElementById('insta-grid-slot');
+      if (instaSlot && cfg.instagramPhotos) {
+        instaSlot.innerHTML = cfg.instagramPhotos
+          .map(
+            (ph, idx) => `
+          <a href="${ph.href}" class="insta-card editable-media-wrap">
+            <img src="${ph.image}" alt="${ph.alt}" />
+            <div class="editor-media-overlay">
+              <button type="button" class="editor-pill-action" data-edit-insta-img="${idx}">📷 Trocar foto</button>
+            </div>
+          </a>`
+          )
+          .join('');
+      }
+
+      document.querySelectorAll('[data-wish-id]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.StoreApp.toggleWishlist(btn.dataset.wishId, btn);
+        });
+      });
+
+      let slideIdx = 0;
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+      function goSlide(idx) {
+        if (!slides.length) return;
+        slideIdx = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === slideIdx));
+        dots.forEach((d, i) => d.classList.toggle('active', i === slideIdx));
+      }
+      document.getElementById('hero-prev')?.addEventListener('click', () => goSlide(slideIdx - 1));
+      document.getElementById('hero-next')?.addEventListener('click', () => goSlide(slideIdx + 1));
+      dots.forEach((d) => d.addEventListener('click', () => goSlide(Number(d.dataset.slide))));
+
+      document.getElementById('newsletter-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = e.target.querySelector('input[type="email"]');
+        const feedback = document.getElementById('newsletter-feedback');
+        if (input && input.value.trim()) {
+          window.PixelTracker?.track('Lead', { content_name: 'Tabela Uniformes', method: input.value.trim() });
+          if (feedback) feedback.textContent = 'E-mail registrado! Fale conosco no WhatsApp para enviar sua lista ou arte.';
+          input.value = '';
+        }
+      });
+
+      window.StoreApp.initSharedShell();
+    })();
+  </script>
+</body>
+</html>

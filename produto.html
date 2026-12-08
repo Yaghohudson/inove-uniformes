@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uniforme — INOVE Confecção e Estamparia</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo-inove.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="shared-header-slot"></div>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>&gt;</span>
+      <a id="pdp-cat-link" href="catalogo.html">Uniformes</a>
+      <span>&gt;</span>
+      <span id="pdp-crumb-name" class="current-crumb">Carregando...</span>
+    </div>
+
+    <section class="pdp-grid">
+      <div class="pdp-gallery">
+        <div id="pdp-thumbs" class="pdp-thumbs"></div>
+        <div class="pdp-main-img editable-media-wrap">
+          <div id="pdp-badges" class="product-badges"></div>
+          <img id="pdp-main-photo" src="assets/images/uni-camiseta.svg" alt="Uniforme" />
+          <div class="editor-media-overlay">
+            <button type="button" id="pdp-edit-gallery-btn" class="editor-pill-action">📷 Trocar / Adicionar Fotos desta Peça</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdp-buy-box">
+        <h1 id="pdp-title" class="pdp-title">Camiseta Escolar Manga Curta</h1>
+        <button type="button" id="pdp-edit-full-btn" class="editor-text-trigger" style="margin-left:0;margin-bottom:8px;">✏️ Editar Peça, Preços e Tamanhos</button>
+        <div id="pdp-sku" class="pdp-sku">SKU: INV101</div>
+        <div class="pdp-rating">
+          <span class="stars">★★★★★</span>
+          <span>4.9 (avaliado por pais e empresas)</span>
+        </div>
+
+        <div class="pdp-price-box">
+          <div id="pdp-old-price" class="product-old-price" style="display:none;"></div>
+          <div>
+            <span id="pdp-price-pix" class="pdp-price-main">R$ 38,90</span>
+            <span style="font-size:13px;color:var(--text-muted);"> via Pix CNPJ</span>
+          </div>
+          <div id="pdp-price-installments" class="pdp-price-sub">ou até 6x de R$ 7,15 no cartão • Consulte valor para lotes</div>
+          <div id="pdp-cashback" class="pdp-cashback">Direto da Confecção • Estamparia ou bordado sob medida</div>
+        </div>
+
+        <div class="selector-label">
+          <span>Cor / Padrão: <strong id="selected-color-label">Selecione</strong></span>
+        </div>
+        <div id="color-swatches" class="color-swatches"></div>
+
+        <div class="selector-label">
+          <span>Tamanho: <strong id="selected-size-label">Escolha abaixo</strong></span>
+          <button type="button" onclick="StoreApp.openModal('size-modal')" style="font-size:12px;color:var(--brand-gold-dark);font-weight:700;text-decoration:underline;">
+            Qual o tamanho ideal?
+          </button>
+        </div>
+        <div id="size-pills" class="size-pills"></div>
+
+        <div class="utility-grid">
+          <button type="button" class="utility-btn" onclick="StoreApp.openModal('size-modal')">Tabela de medidas</button>
+          <button type="button" id="share-product-btn" class="utility-btn">Copiar link p/ anúncio</button>
+          <button type="button" class="utility-btn" onclick="window.location.href='landing.html'">Orçamento p/ Lote</button>
+          <button type="button" class="utility-btn" onclick="document.getElementById('pdp-tabs-anchor').scrollIntoView({behavior:'smooth'})">Detalhes do tecido</button>
+        </div>
+
+        <div id="pdp-validation-hint" class="validation-hint"></div>
+
+        <button type="button" id="pdp-buy-btn" class="btn-sage-pill" style="width:100%;">Adicionar ao Pedido</button>
+        <button type="button" id="pdp-whatsapp-btn" class="pdp-whatsapp-link" style="width:100%;">
+          Ou peça / envie o brasão direto pelo <strong>WhatsApp da Confecção</strong>
+        </button>
+
+        <div class="pdp-trust-box">
+          <div class="pdp-trust-item">✓ <strong>Retirada rápida</strong> na confecção ou entrega programada na escola</div>
+          <div class="pdp-trust-item">✓ <strong>Troca de tamanho fácil</strong> dentro do prazo de 7 dias</div>
+          <div class="pdp-trust-item">✓ <strong>Produção própria INOVE</strong> com estamparia e bordado</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="look-section">
+      <h2 class="section-title" style="margin-bottom:18px;">Monte o Kit Completo (Economize no Pedido)</h2>
+      <div id="look-completo-box" class="look-box"></div>
+    </section>
+
+    <section id="pdp-tabs-anchor" class="pdp-tabs-section">
+      <div class="tabs-header">
+        <button type="button" class="tab-btn active" data-tab="tab-desc">Descrição do uniforme</button>
+        <button type="button" class="tab-btn" data-tab="tab-care">Cuidados &amp; Lavagem</button>
+        <button type="button" class="tab-btn" data-tab="tab-sizes">Tabela de Medidas</button>
+        <button type="button" class="tab-btn" data-tab="tab-model">Modelagem &amp; Escolas</button>
+        <button type="button" class="tab-btn" data-tab="tab-reviews">Avaliações</button>
+      </div>
+
+      <div id="tab-desc" class="tab-panel active">
+        <p id="tab-desc-text"></p>
+        <ul id="tab-desc-specs" class="specs-list"></ul>
+      </div>
+      <div id="tab-care" class="tab-panel">
+        <ul id="tab-care-list" class="specs-list"></ul>
+      </div>
+      <div id="tab-sizes" class="tab-panel">
+        <p style="margin-bottom:8px;">Grade infantil (2 ao 16) e adulto (PP ao G3):</p>
+        <table class="measure-table">
+          <thead>
+            <tr><th>Tamanho</th><th>Linha</th><th>Largura / Tórax (cm)</th><th>Comprimento (cm)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>2 / 4 / 6</strong></td><td>Infantil</td><td>32 – 37</td><td>42 – 49</td></tr>
+            <tr><td><strong>8 / 10 / 12</strong></td><td>Infantil</td><td>39 – 44</td><td>52 – 59</td></tr>
+            <tr><td><strong>14 / 16 / PP</strong></td><td>Juvenil / PP</td><td>46 – 49</td><td>62 – 66</td></tr>
+            <tr><td><strong>P / M / G</strong></td><td>Adulto</td><td>50 – 57</td><td>68 – 74</td></tr>
+            <tr><td><strong>G1 / G2 / G3</strong></td><td>Plus / Operacional</td><td>60 – 66</td><td>76 – 82</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="tab-model" class="tab-panel">
+        <p id="tab-model-text"></p>
+      </div>
+      <div id="tab-reviews" class="tab-panel">
+        <div style="display:grid;gap:14px;">
+          <div style="padding-bottom:12px;border-bottom:1px solid var(--border);">
+            <div class="stars">★★★★★</div>
+            <strong>Patrícia M. — Mãe de aluno</strong>
+            <p style="color:var(--text-muted);margin-top:4px;">Tecido bem encorpado, não deu bolinha depois de lavar várias vezes. Chegou certinho antes da volta às aulas.</p>
+          </div>
+          <div>
+            <div class="stars">★★★★★</div>
+            <strong>Ricardo A. — Logística / Empresa</strong>
+            <p style="color:var(--text-muted);margin-top:4px;">Fechamos 25 polos com nossa logo bordada para a equipe. Acabamento impecável e entrega no prazo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" style="padding-top:0;">
+      <div class="section-header">
+        <h2 class="section-title">Outros Uniformes da Confecção</h2>
+        <a href="catalogo.html" class="section-link">ver catálogo completo</a>
+      </div>
+      <div id="related-grid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <div id="shared-footer-slot"></div>
+
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/pixel.js"></script>
+  <script src="assets/js/editor.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const cfg = window.StoreData.getConfig();
+      const prods = window.StoreData.getProducts();
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || prods[0].id;
+      const product = prods.find((p) => p.id === id) || prods[0];
+
+      document.title = `${product.name} — ${cfg.brandName}`;
+      const catLink = document.getElementById('pdp-cat-link');
+      catLink.textContent = product.category;
+      catLink.href = `catalogo.html?cat=${encodeURIComponent(product.category)}`;
+      document.getElementById('pdp-crumb-name').textContent = product.name;
+      document.getElementById('pdp-title').textContent = product.name;
+      document.getElementById('pdp-sku').textContent = `SKU: ${product.sku}`;
+
+      if (product.oldPrice) {
+        const oldEl = document.getElementById('pdp-old-price');
+        oldEl.style.display = 'inline-block';
+        oldEl.textContent = window.StoreApp.formatBRL(product.oldPrice);
+      }
+
+      document.getElementById('pdp-price-pix').textContent = window.StoreApp.formatBRL(product.pricePix);
+      document.getElementById('pdp-price-installments').textContent =
+        `ou até 6x de ${window.StoreApp.formatBRL((product.priceCard || product.pricePix) / 6)} no cartão • Desconto especial para lotes`;
+
+      document.getElementById('pdp-badges').innerHTML = (product.badges || [])
+        .map((b) => `<span class="pill-badge ${b.tone === 'lilac' ? 'lilac' : ''}">${b.text}</span>`)
+        .join('');
+
+      let selectedColor = product.colors[0];
+      let selectedSize = null;
+
+      function renderGallery(images) {
+        const mainPhoto = document.getElementById('pdp-main-photo');
+        const thumbs = document.getElementById('pdp-thumbs');
+        mainPhoto.src = images[0];
+        thumbs.innerHTML = images
+          .map(
+            (src, idx) => `
+          <button type="button" class="pdp-thumb ${idx === 0 ? 'active' : ''}" data-thumb-idx="${idx}">
+            <img src="${src}" alt="${product.name}" />
+          </button>`
+          )
+          .join('');
+        thumbs.querySelectorAll('.pdp-thumb').forEach((btn, idx) => {
+          btn.addEventListener('click', () => {
+            mainPhoto.src = images[idx];
+            thumbs.querySelectorAll('.pdp-thumb').forEach((b, i) => b.classList.toggle('active', i === idx));
+          });
+        });
+      }
+
+      const colorWrap = document.getElementById('color-swatches');
+      document.getElementById('selected-color-label').textContent = selectedColor.name;
+      colorWrap.innerHTML = product.colors
+        .map(
+          (c, i) => `
+        <button type="button" class="color-swatch-btn ${i === 0 ? 'active' : ''}" data-color-idx="${i}" title="${c.name}">
+          <img src="${c.images[0]}" alt="${c.name}" style="width:100%;height:100%;object-fit:cover;object-position:center top;" />
+          <span class="color-swatch-dot" style="background:${c.hex};"></span>
+        </button>`
+        )
+        .join('');
+
+      colorWrap.querySelectorAll('.color-swatch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const c = product.colors[Number(btn.dataset.colorIdx)];
+          selectedColor = c;
+          document.getElementById('selected-color-label').textContent = c.name;
+          colorWrap.querySelectorAll('.color-swatch-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderGallery(c.images);
+        });
+      });
+
+      const sizeWrap = document.getElementById('size-pills');
+      sizeWrap.innerHTML = product.sizes.map((s) => `<button type="button" class="size-pill" data-size="${s}">${s}</button>`).join('');
+      sizeWrap.querySelectorAll('.size-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedSize = btn.dataset.size;
+          document.getElementById('selected-size-label').textContent = selectedSize;
+          document.getElementById('pdp-validation-hint').textContent = '';
+          sizeWrap.querySelectorAll('.size-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      renderGallery(selectedColor.images);
+
+      document.getElementById('pdp-buy-btn').addEventListener('click', () => {
+        if (!selectedSize) {
+          document.getElementById('pdp-validation-hint').textContent = 'Selecione o tamanho desejado antes de adicionar ao pedido.';
+          return;
+        }
+        window.StoreApp.addToCart(product, selectedColor.name, selectedSize, 1, true);
+      });
+
+      document.getElementById('pdp-whatsapp-btn').addEventListener('click', () => {
+        const sizeLabel = selectedSize || 'a definir';
+        const msg = `Olá, equipe INOVE! Vi o uniforme *${product.name}* (Padrão: ${selectedColor.name}, Tamanho: ${sizeLabel}) por ${window.StoreApp.formatBRL(product.pricePix)} e gostaria de fazer meu pedido / orçamento!`;
+        window.PixelTracker?.track('Contact', { content_name: product.name, value: product.pricePix, method: 'WhatsApp PDP' });
+        window.open(window.StoreApp.buildWhatsAppUrl(msg), '_blank', 'noopener');
+      });
+
+      document.getElementById('share-product-btn').addEventListener('click', async () => {
+        const hint = document.getElementById('pdp-validation-hint');
+        try {
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(window.location.href);
+            hint.style.color = 'var(--emerald-dark)';
+            hint.textContent = 'Link da página copiado! Pronto para usar no seu anúncio de tráfego pago.';
+          }
+        } catch {
+          hint.textContent = 'Copie o endereço da barra do navegador para compartilhar.';
+        }
+      });
+
+      const pairProduct = prods.find((p) => (product.lookPairIds || []).includes(p.id)) || prods.find((p) => p.id !== product.id);
+      const lookBox = document.getElementById('look-completo-box');
+      if (lookBox && pairProduct) {
+        const comboPix = product.pricePix + pairProduct.pricePix;
+        lookBox.innerHTML = `
+          <div class="look-item">
+            <img src="${product.image}" alt="${product.name}" />
+            <div>
+              <div style="font-size:13px;font-weight:700;">${product.name}</div>
+              <div style="font-size:13px;color:var(--text-muted);">${window.StoreApp.formatBRL(product.pricePix)} no Pix</div>
+            </div>
+          </div>
+          <div class="look-symbol">+</div>
+          <div class="look-item">
+            <img src="${pairProduct.image}" alt="${pairProduct.name}" />
+            <div>
+              <a href="produto.html?id=${encodeURIComponent(pairProduct.id)}" style="font-size:13px;font-weight:700;">${pairProduct.name}</a>
+              <div style="font-size:13px;color:var(--text-muted);">${window.StoreApp.formatBRL(pairProduct.pricePix)} no Pix</div>
+            </div>
+          </div>
+          <div class="look-symbol">=</div>
+          <div class="look-summary">
+            <div class="look-summary-head">2 Peças • Kit Completo</div>
+            <div class="look-summary-body">
+              <strong style="font-size:20px;">${window.StoreApp.formatBRL(comboPix)}</strong>
+              <span style="font-size:12px;color:var(--text-muted);">ou até 6x de ${window.StoreApp.formatBRL(((product.priceCard || product.pricePix) + (pairProduct.priceCard || pairProduct.pricePix)) / 6)}</span>
+              <button type="button" id="buy-look-btn" class="btn-gold-pill" style="width:100%;">Adicionar Kit Junto</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('buy-look-btn').addEventListener('click', () => {
+          const sz = selectedSize || product.sizes?.[2] || 'M';
+          window.StoreApp.addToCart(product, selectedColor.name, sz, 1, false);
+          window.StoreApp.addToCart(pairProduct, pairProduct.colors[0].name, sz, 1, false);
+        });
+      }
+
+      document.getElementById('tab-desc-text').textContent = product.description;
+      document.getElementById('tab-desc-specs').innerHTML = (product.specs || []).map((s) => `<li>${s}</li>`).join('');
+      document.getElementById('tab-care-list').innerHTML = (product.care || []).map((c) => `<li>${c}</li>`).join('');
+      document.getElementById('tab-model-text').textContent = product.modelInfo || '';
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab)?.classList.add('active');
+        });
+      });
+
+      const relatedEl = document.getElementById('related-grid');
+      if (relatedEl) {
+        relatedEl.innerHTML = prods.filter((p) => p.id !== product.id).slice(0, 4).map(window.StoreApp.renderProductCard).join('');
+        relatedEl.querySelectorAll('[data-wish-id]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.StoreApp.toggleWishlist(btn.dataset.wishId, btn);
+          });
+        });
+      }
+
+      window.StoreApp.initSharedShell();
+
+      document.getElementById('pdp-edit-gallery-btn')?.addEventListener('click', () => window.VisualEditor?.openProductModal(product.id));
+      document.getElementById('pdp-edit-full-btn')?.addEventListener('click', () => window.VisualEditor?.openProductModal(product.id));
+
+      window.PixelTracker?.track('ViewContent', { content_name: product.name, value: product.pricePix, currency: 'BRL' });
+    })();
+  </script>
+</body>
+</html>

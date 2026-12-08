@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kits Prontos de Uniforme — INOVE Confecção e Estamparia</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo-inove.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="shared-header-slot"></div>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>&gt;</span>
+      <span class="current-crumb">KITS PRONTOS</span>
+    </div>
+
+    <h1 class="catalog-page-heading">Kits Prontos • Escolar &amp; Corporativo</h1>
+
+    <section id="conjuntos-grid" class="conjuntos-grid"></section>
+  </main>
+
+  <div id="shared-footer-slot"></div>
+
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/pixel.js"></script>
+  <script src="assets/js/editor.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      const products = window.StoreData.getProducts();
+      const grid = document.getElementById('conjuntos-grid');
+
+      const pairs = [];
+      products.forEach((p) => {
+        const pairId = (p.lookPairIds && p.lookPairIds[0]) || null;
+        const partner = pairId ? products.find((x) => x.id === pairId) : null;
+        if (partner && partner.id !== p.id) {
+          pairs.push({ a: p, b: partner });
+        }
+      });
+
+      grid.innerHTML = pairs
+        .slice(0, 6)
+        .map(({ a, b }, idx) => {
+          const totalPix = a.pricePix + b.pricePix;
+          const totalCard = (a.priceCard || a.pricePix) + (b.priceCard || b.pricePix);
+          return `
+          <article class="conjunto-card">
+            <div class="conjunto-photos">
+              <a href="produto.html?id=${encodeURIComponent(a.id)}"><img src="${a.image}" alt="${a.name}" /></a>
+              <a href="produto.html?id=${encodeURIComponent(b.id)}"><img src="${b.image}" alt="${b.name}" /></a>
+            </div>
+            <div class="conjunto-body">
+              <div>
+                <span class="pill-badge lilac" style="margin-bottom:6px;">Kit completo</span>
+                <div style="font-size:15px;font-weight:800;">${a.name} + ${b.name}</div>
+              </div>
+              <div>
+                <div style="font-size:18px;font-weight:800;">${window.StoreApp.formatBRL(totalPix)} <span style="font-size:12px;font-weight:500;color:var(--text-muted);">via Pix</span></div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">ou até 6x de ${window.StoreApp.formatBRL(totalCard / 6)}</div>
+                <button type="button" data-buy-pair="${idx}" class="btn-sage-pill" style="width:100%;padding:10px 18px;font-size:13px;">Adicionar Kit na Sacola</button>
+              </div>
+            </div>
+          </article>`;
+        })
+        .join('');
+
+      grid.querySelectorAll('[data-buy-pair]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const { a, b } = pairs[Number(btn.dataset.buyPair)];
+          window.StoreApp.addToCart(a, a.colors?.[0]?.name || 'Padrão', a.sizes?.[2] || 'M', 1, false);
+          window.StoreApp.addToCart(b, b.colors?.[0]?.name || 'Padrão', b.sizes?.[2] || 'M', 1, false);
+        });
+      });
+
+      window.StoreApp.initSharedShell();
+    })();
+  </script>
+</body>
+</html>

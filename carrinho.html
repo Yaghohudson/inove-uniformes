@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minha Sacola — INOVE Confecção e Estamparia</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo-inove.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="shared-header-slot"></div>
+
+  <main class="container">
+    <div class="checkout-steps">
+      <span class="active">1. Minha Sacola</span>
+      <span>&gt;</span>
+      <span>2. Escola / Empresa</span>
+      <span>&gt;</span>
+      <span>3. Entrega</span>
+      <span>&gt;</span>
+      <span>4. Pagamento Pix</span>
+    </div>
+
+    <div class="shipping-progress-wrap" style="border-radius:10px;margin-top:18px;">
+      <div id="full-shipping-text">Frete Grátis acima de R$ 299,00 ou entrega programada na escola</div>
+      <div class="shipping-bar-bg">
+        <div id="full-shipping-bar" class="shipping-bar-fill" style="width:0%;"></div>
+      </div>
+    </div>
+
+    <div class="full-cart-grid">
+      <div style="display:grid;gap:20px;">
+        <div id="full-cart-items" style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;background:#fff;"></div>
+
+        <div style="border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;background:#fff;">
+          <strong style="font-size:14px;">Calcular Frete / Entrega:</strong>
+          <form id="full-cep-form" style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+            <input id="full-cep-input" type="text" placeholder="Digite seu CEP (ex: 01310-100)" required style="padding:9px 14px;border:1px solid var(--border-strong);border-radius:8px;flex:1;min-width:180px;" />
+            <button type="submit" class="btn-outline-pill" style="padding:9px 18px;font-size:12px;">Calcular</button>
+          </form>
+          <div id="full-cep-result" style="font-size:13px;color:var(--emerald-dark);font-weight:600;margin-top:8px;"></div>
+        </div>
+
+        <div>
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:12px;">Aproveite e complete o kit!</h3>
+          <div id="full-cart-upsell" class="product-grid" style="grid-template-columns:repeat(3,1fr);"></div>
+        </div>
+      </div>
+
+      <aside class="cart-summary-card">
+        <h2 style="font-size:18px;font-weight:800;">Resumo do Pedido</h2>
+
+        <form id="full-coupon-form" style="display:flex;gap:8px;">
+          <input id="full-coupon-input" type="text" placeholder="Cupom (ex: VOLTA10)" style="flex:1;padding:9px 12px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;" />
+          <button type="submit" class="btn-gold-pill" style="padding:9px 14px;font-size:12px;">Aplicar</button>
+        </form>
+        <div id="full-coupon-msg" style="font-size:12px;color:var(--emerald-dark);font-weight:700;"></div>
+
+        <div style="border-top:1px solid var(--border);padding-top:12px;display:grid;gap:8px;font-size:14px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:var(--text-muted);">Subtotal</span>
+            <strong id="summary-subtotal">R$ 0,00</strong>
+          </div>
+          <div id="summary-discount-row" style="display:none;justify-content:space-between;color:var(--emerald-dark);">
+            <span>Desconto Cupom</span>
+            <strong id="summary-discount">- R$ 0,00</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:17px;">
+            <strong>Total no Pix</strong>
+            <strong id="summary-total">R$ 0,00</strong>
+          </div>
+          <div id="summary-pix-cnpj" style="font-size:12px;color:var(--text-muted);background:var(--brand-gold-soft);padding:8px 10px;border-radius:8px;">
+            Chave Pix CNPJ INOVE: <strong>24.362.125/0001-20</strong>
+          </div>
+        </div>
+
+        <form id="full-checkout-form" style="display:grid;gap:8px;border-top:1px solid var(--border);padding-top:12px;">
+          <input id="chk-name" type="text" required placeholder="Seu nome completo" style="padding:9px 12px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;" />
+          <input id="chk-org" type="text" required placeholder="Nome da Escola ou Empresa" style="padding:9px 12px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;" />
+          <input id="chk-phone" type="text" required placeholder="WhatsApp com DDD" style="padding:9px 12px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;" />
+          <button type="submit" class="btn-sage-pill" style="width:100%;">Confirmar Pedido (Teste Purchase)</button>
+        </form>
+
+        <button type="button" id="full-whatsapp-finish" class="btn-outline-pill" style="width:100%;justify-content:center;border-color:var(--emerald-dark);color:var(--emerald-dark);">
+          Enviar Pedido no WhatsApp
+        </button>
+
+        <a href="catalogo.html" style="text-align:center;font-size:13px;font-weight:700;color:var(--text);">
+          Continuar Escolhendo
+        </a>
+        <div id="full-checkout-feedback"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="shared-footer-slot"></div>
+
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/pixel.js"></script>
+  <script src="assets/js/editor.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function () {
+      let couponApplied = false;
+      let shippingCost = 0;
+
+      function renderFullCart() {
+        const cart = window.StoreApp.getCart();
+        const itemsBox = document.getElementById('full-cart-items');
+        const subtotal = cart.reduce((s, i) => s + i.pricePix * i.qty, 0);
+        const discount = couponApplied ? subtotal * 0.1 : 0;
+        const total = Math.max(0, subtotal - discount + shippingCost);
+
+        const sText = document.getElementById('full-shipping-text');
+        const sBar = document.getElementById('full-shipping-bar');
+        if (subtotal >= 299) {
+          sText.textContent = 'Frete Grátis desbloqueado para este pedido!';
+          sBar.style.width = '100%';
+        } else {
+          sText.textContent = `Faltam ${window.StoreApp.formatBRL(299 - subtotal)} para Frete Grátis (ou retire grátis na confecção)`;
+          sBar.style.width = `${Math.min(100, (subtotal / 299) * 100)}%`;
+        }
+
+        if (!cart.length) {
+          itemsBox.innerHTML = `
+            <div style="text-align:center;padding:34px 12px;">
+              <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">Sua sacola está vazia :(</h3>
+              <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Adicione uniformes para simular o pedido ou envie um orçamento direto pela Landing Page.</p>
+              <a href="catalogo.html" class="btn-sage-pill">Escolher Uniformes</a>
+            </div>`;
+        } else {
+          itemsBox.innerHTML = cart
+            .map(
+              (item) => `
+            <div class="cart-item" style="grid-template-columns:80px 1fr;">
+              <img src="${item.image}" alt="${item.name}" style="width:80px;height:104px;" />
+              <div style="display:flex;flex-direction:column;justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;gap:10px;">
+                  <div>
+                    <a href="produto.html?id=${encodeURIComponent(item.id)}" style="font-size:15px;font-weight:700;">${item.name}</a>
+                    <div style="font-size:13px;color:var(--text-muted);">Padrão: ${item.color} • Tamanho: ${item.size}</div>
+                  </div>
+                  <strong style="font-size:15px;">${window.StoreApp.formatBRL(item.pricePix * item.qty)}</strong>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                  <div class="qty-control">
+                    <button type="button" data-full-qty="${item.key}" data-delta="-1">−</button>
+                    <span>${item.qty}</span>
+                    <button type="button" data-full-qty="${item.key}" data-delta="1">+</button>
+                  </div>
+                  <button type="button" data-full-rm="${item.key}" style="font-size:12px;color:var(--danger);font-weight:600;">Remover</button>
+                </div>
+              </div>
+            </div>`
+            )
+            .join('');
+
+          itemsBox.querySelectorAll('[data-full-qty]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const next = window.StoreApp.getCart()
+                .map((i) => (i.key === btn.dataset.fullQty ? { ...i, qty: i.qty + Number(btn.dataset.delta) } : i))
+                .filter((i) => i.qty > 0);
+              window.StoreApp.saveCart(next);
+              renderFullCart();
+            });
+          });
+          itemsBox.querySelectorAll('[data-full-rm]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const next = window.StoreApp.getCart().filter((i) => i.key !== btn.dataset.fullRm);
+              window.StoreApp.saveCart(next);
+              renderFullCart();
+            });
+          });
+        }
+
+        document.getElementById('summary-subtotal').textContent = window.StoreApp.formatBRL(subtotal);
+        const discRow = document.getElementById('summary-discount-row');
+        if (couponApplied && discount > 0) {
+          discRow.style.display = 'flex';
+          document.getElementById('summary-discount').textContent = `- ${window.StoreApp.formatBRL(discount)}`;
+        } else {
+          discRow.style.display = 'none';
+        }
+        document.getElementById('summary-total').textContent = window.StoreApp.formatBRL(total);
+      }
+
+      document.getElementById('full-cep-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const subtotal = window.StoreApp.getCart().reduce((s, i) => s + i.pricePix * i.qty, 0);
+        shippingCost = subtotal >= 299 ? 0 : 18.9;
+        document.getElementById('full-cep-result').textContent =
+          shippingCost === 0
+            ? 'Frete Grátis aplicado (ou entrega direta na escola em até 15 dias úteis).'
+            : 'Entrega padrão: R$ 18,90 (ou Retirada Grátis na Confecção).';
+        renderFullCart();
+      });
+
+      document.getElementById('full-coupon-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('full-coupon-input').value.trim().toUpperCase();
+        const msg = document.getElementById('full-coupon-msg');
+        if (code === 'VOLTA10' || code === 'INOVE10' || code === 'PRIMEIRA10') {
+          couponApplied = true;
+          msg.style.color = 'var(--emerald-dark)';
+          msg.textContent = `Cupom ${code} aplicado: 10% OFF!`;
+          renderFullCart();
+        } else {
+          msg.style.color = 'var(--danger)';
+          msg.textContent = 'Cupom inválido. Teste: VOLTA10 ou INOVE10';
+        }
+      });
+
+      document.getElementById('full-checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cart = window.StoreApp.getCart();
+        if (!cart.length) return;
+        const total = cart.reduce((s, i) => s + i.pricePix * i.qty, 0);
+        window.PixelTracker?.track('Purchase', { value: total, currency: 'BRL', content_name: `${cart.length} uniforme(s)` });
+        window.StoreApp.saveCart([]);
+        renderFullCart();
+        document.getElementById('full-checkout-feedback').innerHTML = `
+          <div style="padding:12px;border-radius:10px;background:var(--emerald-bg);border:1px solid var(--emerald);color:var(--emerald-dark);font-size:13px;font-weight:600;">
+            Pedido registrado! Evento <strong>Purchase</strong> disparado no Monitor de Pixel.
+          </div>`;
+      });
+
+      document.getElementById('full-whatsapp-finish').addEventListener('click', () => {
+        const cart = window.StoreApp.getCart();
+        const subtotal = cart.reduce((s, i) => s + i.pricePix * i.qty, 0);
+        const org = document.getElementById('chk-org').value.trim();
+        const lines = cart.map((i) => `• ${i.qty}x ${i.name} (${i.color}, Tam ${i.size})`);
+        const msg = `Olá, equipe INOVE! Quero confirmar meu pedido de uniformes${org ? ' (' + org + ')' : ''}:\n\n${lines.join('\n')}\n\nTotal Pix: ${window.StoreApp.formatBRL(subtotal)}`;
+        window.PixelTracker?.track('InitiateCheckout', { value: subtotal, currency: 'BRL', method: 'WhatsApp Carrinho' });
+        window.open(window.StoreApp.buildWhatsAppUrl(msg), '_blank', 'noopener');
+      });
+
+      const upsellEl = document.getElementById('full-cart-upsell');
+      upsellEl.innerHTML = window.StoreData.getProducts().slice(0, 3).map(window.StoreApp.renderProductCard).join('');
+      upsellEl.querySelectorAll('[data-wish-id]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.StoreApp.toggleWishlist(btn.dataset.wishId, btn);
+        });
+      });
+
+      window.StoreApp.initSharedShell();
+      renderFullCart();
+    })();
+  </script>
+</body>
+</html>
