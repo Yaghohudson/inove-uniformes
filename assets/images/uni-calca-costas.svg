@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" fill="none">
+  <rect width="300" height="400" fill="#F6F6F8"/>
+  <ellipse cx="150" cy="348" rx="68" ry="11" fill="#27272A" fill-opacity="0.08"/>
+  <!-- Costas Calça Helanca / Brim -->
+  <path d="M98 76 H202 L218 322 H168 L150 176 L132 322 H82 L98 76 Z" fill="#1E293B" stroke="#27272A" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M97 96 H203" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.4"/>
+  <!-- Pala traseira e bolsos traseiros -->
+  <path d="M97 112 Q150 124 203 112" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.35"/>
+  <path d="M108 134 H140 V168 L124 176 L108 168 Z" fill="#0F172A" fill-opacity="0.38" stroke="#F4C419" stroke-width="2"/>
+  <path d="M160 134 H192 V168 L176 176 L160 168 Z" fill="#0F172A" fill-opacity="0.38" stroke="#F4C419" stroke-width="2"/>
+  <path d="M95 104 L85 316" stroke="#F4C419" stroke-width="6" stroke-linecap="round"/>
+  <path d="M205 104 L215 316" stroke="#F4C419" stroke-width="6" stroke-linecap="round"/>
+  <text x="150" y="376" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#52525B">COSTAS • BOLSOS E COSTURA DUPLA</text>
+</svg>

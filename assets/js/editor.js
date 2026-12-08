@@ -248,7 +248,7 @@
             <label for="ed-prod-name">Nome da Peça *</label>
             <input id="ed-prod-name" type="text" required placeholder="Ex.: Camisa Polo Escolar / Corporativa" />
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="ed-grid-2">
             <div class="editor-field">
               <label for="ed-prod-cat">Categoria</label>
               <select id="ed-prod-cat">
@@ -265,7 +265,7 @@
               <input id="ed-prod-col" type="text" value="Escolar Tradicional" placeholder="Ex.: Escolar Tradicional, Corporativo" />
             </div>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+          <div class="ed-grid-3">
             <div class="editor-field">
               <label for="ed-prod-pix">Preço Pix (R$)</label>
               <input id="ed-prod-pix" type="number" step="0.01" required />
@@ -279,7 +279,7 @@
               <input id="ed-prod-old" type="number" step="0.01" placeholder="Para riscado" />
             </div>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="ed-grid-2">
             <div class="editor-field">
               <label for="ed-prod-sizes">Tamanhos (separados por vírgula)</label>
               <input id="ed-prod-sizes" type="text" value="2, 4, 6, 8, 10, 12, 14, 16, PP, P, M, G, G1, G2" />
@@ -304,7 +304,7 @@
           </div>
 
           <div class="editor-field" style="padding:12px;background:var(--surface-studio);border-radius:10px;border:1px solid var(--border);">
-            <label>Fotos da Peça (a 1ª foto é a capa da vitrine)</label>
+            <label>Fotos da Peça (1ª foto = Frente na vitrine • 2ª foto = Costas ao passar o mouse)</label>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
               <input id="ed-prod-upload" type="file" accept="image/*" multiple style="flex:1;" />
             </div>
@@ -328,7 +328,7 @@
           <button type="button" data-close-modal style="font-size:22px;">×</button>
         </div>
         <form id="editor-settings-form" class="editor-form-grid">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="ed-grid-2">
             <div class="editor-field">
               <label for="ed-cfg-brand">Nome da Empresa</label>
               <input id="ed-cfg-brand" type="text" required />
@@ -338,7 +338,7 @@
               <input id="ed-cfg-whatsapp" type="text" required placeholder="5511999999999" />
             </div>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="ed-grid-2">
             <div class="editor-field">
               <label for="ed-cfg-pixel">ID do Meta Pixel</label>
               <input id="ed-cfg-pixel" type="text" placeholder="Ex: 123456789012345" />
@@ -400,6 +400,8 @@
       <div class="editor-gallery-item">
         <img src="${src}" alt="Foto ${i + 1}" />
         <button type="button" class="editor-gallery-remove" data-rm-img="${i}" title="Remover foto">×</button>
+        ${i === 0 ? '<span style="position:absolute;bottom:2px;left:2px;right:2px;background:rgba(39,39,42,0.85);color:#F4C419;font-size:10px;font-weight:800;text-align:center;border-radius:4px;padding:1px;">Frente</span>' : ''}
+        ${i === 1 ? '<span style="position:absolute;bottom:2px;left:2px;right:2px;background:rgba(16,185,129,0.9);color:#fff;font-size:10px;font-weight:800;text-align:center;border-radius:4px;padding:1px;">Costas</span>' : ''}
       </div>
     `
       )
@@ -435,10 +437,14 @@
 
     if (existing) {
       const fromColors = existing.colors && existing.colors[0] ? existing.colors[0].images || [] : [];
-      modalGalleryImages = fromColors.length ? [...fromColors] : [existing.image];
+      const baseGallery = fromColors.length ? [...fromColors] : [existing.image];
+      if (existing.backImage && baseGallery[1] !== existing.backImage && !baseGallery.includes(existing.backImage)) {
+        baseGallery.splice(1, 0, existing.backImage);
+      }
+      modalGalleryImages = baseGallery;
       document.getElementById('ed-prod-delete-btn').classList.remove('hidden');
     } else {
-      modalGalleryImages = ['assets/images/uni-polo.svg'];
+      modalGalleryImages = ['assets/images/uni-polo.svg', 'assets/images/uni-polo-costas.svg'];
       document.getElementById('ed-prod-delete-btn').classList.add('hidden');
     }
     renderModalGallery();
@@ -621,10 +627,34 @@
           updateProductsList((list) =>
             list.map((p) => {
               if (p.id !== pid) return p;
+              const backImg = p.backImage || p.colors?.[0]?.images?.[1] || '';
               const nextColors = (p.colors || []).map((c, idx) =>
-                idx === 0 ? { ...c, images: [dataUrl, ...(c.images || []).slice(1)] } : c
+                idx === 0 ? { ...c, images: [dataUrl, ...(backImg ? [backImg] : []), ...(c.images || []).slice(2)] } : c
               );
               return { ...p, image: dataUrl, colors: nextColors };
+            })
+          );
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-edit-prod-back]').forEach((btn) => {
+      if (btn.dataset.edBound) return;
+      btn.dataset.edBound = '1';
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const pid = btn.dataset.editProdBack;
+        pickAndCompressSingleImage(760, (dataUrl) => {
+          updateProductsList((list) =>
+            list.map((p) => {
+              if (p.id !== pid) return p;
+              const nextColors = (p.colors || []).map((c, idx) => {
+                if (idx !== 0) return c;
+                const front = (c.images && c.images[0]) || p.image;
+                return { ...c, images: [front, dataUrl, ...(c.images || []).slice(2)] };
+              });
+              return { ...p, backImage: dataUrl, colors: nextColors };
             })
           );
         });
@@ -747,6 +777,7 @@
               sections: sections.length ? sections : ['lancamentos'],
               description,
               image: gallery[0],
+              backImage: gallery[1] || p.backImage || '',
               colors: nextColors
             };
           });
@@ -774,6 +805,7 @@
               cashback: Number((priceCard * 0.1).toFixed(2)),
               badges: badgeText ? [{ text: badgeText, tone: 'lilac' }] : [{ text: 'volta às aulas', tone: 'lilac' }],
               image: gallery[0],
+              backImage: gallery[1] || '',
               sizes: sizes.length ? sizes : ['P', 'M', 'G'],
               colors: [{ name: 'Padrão Confecção', hex: '#454549', images: gallery }],
               description: description || 'Uniforme confeccionado com tecido resistente, costura reforçada e opção de estamparia ou bordado.',

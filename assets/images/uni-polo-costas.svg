@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" fill="none">
+  <rect width="300" height="400" fill="#F6F6F8"/>
+  <ellipse cx="150" cy="342" rx="76" ry="12" fill="#27272A" fill-opacity="0.08"/>
+  <!-- Costas Camisa Polo Piquet Grafite -->
+  <path d="M96 96 L124 82 H176 L204 96 L256 138 L232 184 L206 164 V316 H94 V164 L68 184 L44 138 L96 96 Z" fill="#454549" stroke="#27272A" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Gola vista de trás -->
+  <path d="M122 82 H178 L182 96 C165 102 135 102 118 96 Z" fill="#323236" stroke="#F4C419" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Costura pala ombros costas -->
+  <path d="M98 118 H202" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+  <!-- Friso mangas -->
+  <path d="M49 144 L70 179" stroke="#F4C419" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M251 144 L230 179" stroke="#F4C419" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Estampa/Bordado costas empresa -->
+  <rect x="114" y="140" width="72" height="36" rx="6" fill="#27272A" stroke="#F4C419" stroke-width="2.5"/>
+  <rect x="128" y="151" width="44" height="7" rx="3" fill="#F4C419"/>
+  <rect x="136" y="162" width="28" height="5" rx="2" fill="#FFFFFF" fill-opacity="0.8"/>
+  <text x="150" y="372" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#52525B">COSTAS • LOGO / ESTAMPA</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" fill="none">
+  <rect width="300" height="400" fill="#F6F6F8"/>
+  <ellipse cx="150" cy="346" rx="76" ry="12" fill="#27272A" fill-opacity="0.08"/>
+  <!-- Costas Agasalho Moletom Azul Marinho -->
+  <path d="M96 98 L124 84 H176 L204 98 L254 142 L238 256 L210 250 L204 166 V316 H96 V166 L90 250 L62 256 L46 142 L96 98 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Capuz caído nas costas -->
+  <path d="M116 84 C116 54 184 54 184 84 L190 124 C170 134 130 134 110 124 Z" fill="#172033" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M150 62 V129" stroke="#F4C419" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="4 4"/>
+  <!-- Punhos e barra -->
+  <path d="M96 302 H204" stroke="#0F172A" stroke-width="3"/>
+  <rect x="116" y="164" width="68" height="32" rx="6" fill="#0F172A" fill-opacity="0.35" stroke="#F4C419" stroke-width="2"/>
+  <rect x="130" y="176" width="40" height="7" rx="3" fill="#F4C419"/>
+  <text x="150" y="372" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#52525B">COSTAS • CAPUZ FORRADO</text>
+</svg>

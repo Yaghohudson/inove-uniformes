@@ -39,7 +39,11 @@
         <h2 class="section-title">Volta às Aulas • Linha Escolar</h2>
         <a href="catalogo.html?esp=lancamentos" class="section-link">ver tudo</a>
       </div>
-      <div id="grid-lancamentos" class="product-grid"></div>
+      <div class="product-carousel-wrap">
+        <button type="button" class="carousel-arrow prev" data-carousel-prev="grid-lancamentos" aria-label="Anterior">‹</button>
+        <div id="grid-lancamentos" class="product-carousel-track"></div>
+        <button type="button" class="carousel-arrow next" data-carousel-next="grid-lancamentos" aria-label="Próximo">›</button>
+      </div>
     </div>
   </section>
 
@@ -55,7 +59,11 @@
         <h2 class="section-title">Mais Pedidos (Escolas e Empresas)</h2>
         <a href="catalogo.html?esp=mais-vendidos" class="section-link">ver tudo</a>
       </div>
-      <div id="grid-mais-vendidos" class="product-grid"></div>
+      <div class="product-carousel-wrap">
+        <button type="button" class="carousel-arrow prev" data-carousel-prev="grid-mais-vendidos" aria-label="Anterior">‹</button>
+        <div id="grid-mais-vendidos" class="product-carousel-track"></div>
+        <button type="button" class="carousel-arrow next" data-carousel-next="grid-mais-vendidos" aria-label="Próximo">›</button>
+      </div>
     </div>
   </section>
 
@@ -73,7 +81,11 @@
         <h2 class="section-title">Kits Promocionais e Lotes</h2>
         <a href="catalogo.html?esp=outlet" class="section-link">ver tudo</a>
       </div>
-      <div id="grid-outlet" class="product-grid"></div>
+      <div class="product-carousel-wrap">
+        <button type="button" class="carousel-arrow prev" data-carousel-prev="grid-outlet" aria-label="Anterior">‹</button>
+        <div id="grid-outlet" class="product-carousel-track"></div>
+        <button type="button" class="carousel-arrow next" data-carousel-next="grid-outlet" aria-label="Próximo">›</button>
+      </div>
     </div>
   </section>
 
@@ -178,7 +190,10 @@
       Object.entries(mapSection).forEach(([elId, sectionName]) => {
         const container = document.getElementById(elId);
         if (!container) return;
-        const list = prods.filter((p) => (p.sections || []).includes(sectionName)).slice(0, 4);
+        let list = prods.filter((p) => (p.sections || []).includes(sectionName));
+        if (list.length < 5) {
+          list = [...list, ...prods.filter((p) => !list.some((x) => x.id === p.id))].slice(0, 6);
+        }
         const addBtnHtml =
           sectionName === 'lancamentos'
             ? `<button type="button" class="editor-add-card" data-editor-add-product>
@@ -188,6 +203,29 @@
               </button>`
             : '';
         container.innerHTML = list.map(window.StoreApp.renderProductCard).join('') + addBtnHtml;
+      });
+
+      // Infinite-loop carousel arrows
+      document.querySelectorAll('[data-carousel-next], [data-carousel-prev]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isNext = Boolean(btn.dataset.carouselNext);
+          const track = document.getElementById(btn.dataset.carouselNext || btn.dataset.carouselPrev);
+          if (!track) return;
+          const step = Math.max(260, Math.round(track.clientWidth * 0.72));
+          if (isNext) {
+            if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 12) {
+              track.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+              track.scrollBy({ left: step, behavior: 'smooth' });
+            }
+          } else {
+            if (track.scrollLeft <= 12) {
+              track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+            } else {
+              track.scrollBy({ left: -step, behavior: 'smooth' });
+            }
+          }
+        });
       });
 
       const edBox = document.getElementById('editorial-banner-slot');

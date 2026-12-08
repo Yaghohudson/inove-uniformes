@@ -129,10 +129,11 @@ window.STORE_PRODUCTS = [
     cashback: 3.89,
     badges: [{ text: 'volta às aulas', tone: 'lilac' }],
     image: 'assets/images/uni-camiseta.svg',
+    backImage: 'assets/images/uni-camiseta-costas.svg',
     sizes: ['2', '4', '6', '8', '10', '12', '14', '16', 'PP', 'P', 'M', 'G', 'G1'],
     colors: [
-      { name: 'Branco / Marinho', hex: '#1E3A8A', images: ['assets/images/uni-camiseta.svg', 'assets/images/uni-grupo.jpg'] },
-      { name: 'Grafite / Dourado', hex: '#454549', images: ['assets/images/uni-polo.svg', 'assets/images/uni-grupo.jpg'] }
+      { name: 'Branco / Marinho', hex: '#1E3A8A', images: ['assets/images/uni-camiseta.svg', 'assets/images/uni-camiseta-costas.svg', 'assets/images/uni-grupo.jpg'] },
+      { name: 'Grafite / Dourado', hex: '#454549', images: ['assets/images/uni-polo.svg', 'assets/images/uni-polo-costas.svg'] }
     ],
     description:
       'Camiseta escolar confortável em malha fria PV anti-pilling ou 100% algodão penteado, com ribana reforçada na gola e estamparia personalizada do brasão da escola.',
@@ -162,10 +163,11 @@ window.STORE_PRODUCTS = [
     cashback: 11.99,
     badges: [{ text: 'mais pedido', tone: 'lilac' }],
     image: 'assets/images/uni-moletom-escolar.jpg',
+    backImage: 'assets/images/uni-moletom-costas.svg',
     sizes: ['2', '4', '6', '8', '10', '12', '14', '16', 'PP', 'P', 'M', 'G', 'G1'],
     colors: [
-      { name: 'Azul Marinho', hex: '#1E293B', images: ['assets/images/uni-moletom-escolar.jpg', 'assets/images/uni-grupo.jpg'] },
-      { name: 'Grafite', hex: '#454549', images: ['assets/images/uni-grupo.jpg', 'assets/images/uni-moletom-escolar.jpg'] }
+      { name: 'Azul Marinho', hex: '#1E293B', images: ['assets/images/uni-moletom-escolar.jpg', 'assets/images/uni-moletom-costas.svg', 'assets/images/uni-grupo.jpg'] },
+      { name: 'Grafite', hex: '#454549', images: ['assets/images/uni-grupo.jpg', 'assets/images/uni-moletom-costas.svg'] }
     ],
     description:
       'Blusa de moletom flanelado 3 cabos quentinha e resistente, com zíper reforçado, capuz forrado e bolsos frontais. Ideal para manhãs frias na escola ou empresa.',
@@ -197,10 +199,11 @@ window.STORE_PRODUCTS = [
       { text: 'bordado ou estampa', tone: 'rose' }
     ],
     image: 'assets/images/uni-polo.svg',
+    backImage: 'assets/images/uni-polo-costas.svg',
     sizes: ['PP', 'P', 'M', 'G', 'G1', 'G2', 'G3'],
     colors: [
-      { name: 'Grafite INOVE', hex: '#454549', images: ['assets/images/uni-polo.svg', 'assets/images/uni-grupo.jpg'] },
-      { name: 'Azul Marinho', hex: '#1E3A8A', images: ['assets/images/uni-grupo.jpg', 'assets/images/uni-polo.svg'] }
+      { name: 'Grafite INOVE', hex: '#454549', images: ['assets/images/uni-polo.svg', 'assets/images/uni-polo-costas.svg', 'assets/images/uni-grupo.jpg'] },
+      { name: 'Azul Marinho', hex: '#1E3A8A', images: ['assets/images/uni-grupo.jpg', 'assets/images/uni-polo-costas.svg'] }
     ],
     description:
       'Camisa polo em malha piquet 50% algodão / 50% poliéster que une aparência alinhada, conforto térmico e excelente caimento para equipes e alunos.',
@@ -226,10 +229,11 @@ window.STORE_PRODUCTS = [
     cashback: 7.49,
     badges: [{ text: 'costura reforçada', tone: 'rose' }],
     image: 'assets/images/uni-calca.svg',
+    backImage: 'assets/images/uni-calca-costas.svg',
     sizes: ['2', '4', '6', '8', '10', '12', '14', '16', 'PP', 'P', 'M', 'G', 'G1', 'G2'],
     colors: [
-      { name: 'Marinho', hex: '#1E293B', images: ['assets/images/uni-calca.svg', 'assets/images/uni-grupo.jpg'] },
-      { name: 'Grafite', hex: '#454549', images: ['assets/images/uni-calca.svg'] }
+      { name: 'Marinho', hex: '#1E293B', images: ['assets/images/uni-calca.svg', 'assets/images/uni-calca-costas.svg', 'assets/images/uni-grupo.jpg'] },
+      { name: 'Grafite', hex: '#454549', images: ['assets/images/uni-calca.svg', 'assets/images/uni-calca-costas.svg'] }
     ],
     description:
       'Calça em helanca colegial encorpada que não faz joelho, não rasga fácil nas brincadeiras e seca rápido. Também produzida em brim para empresas.',
@@ -255,10 +259,11 @@ window.STORE_PRODUCTS = [
     cashback: 4.99,
     badges: [{ text: '16% off', tone: 'rose' }],
     image: 'assets/images/uni-bermuda.svg',
+    backImage: 'assets/images/uni-bermuda-costas.svg',
     sizes: ['2', '4', '6', '8', '10', '12', '14', '16', 'PP', 'P', 'M', 'G'],
     colors: [
-      { name: 'Grafite', hex: '#454549', images: ['assets/images/uni-bermuda.svg'] },
-      { name: 'Marinho', hex: '#1E293B', images: ['assets/images/uni-bermuda.svg'] }
+      { name: 'Grafite', hex: '#454549', images: ['assets/images/uni-bermuda.svg', 'assets/images/uni-bermuda-costas.svg'] },
+      { name: 'Marinho', hex: '#1E293B', images: ['assets/images/uni-bermuda.svg', 'assets/images/uni-bermuda-costas.svg'] }
     ],
     description:
       'Bermuda leve para educação física e dias quentes, com elástico confortável na cintura e acabamento resistente.',
@@ -287,9 +292,10 @@ window.STORE_PRODUCTS = [
       { text: 'economize R$ 24', tone: 'rose' }
     ],
     image: 'assets/images/uni-kit.svg',
+    backImage: 'assets/images/uni-kit-costas.svg',
     sizes: ['2', '4', '6', '8', '10', '12', '14', '16', 'PP', 'P', 'M', 'G'],
     colors: [
-      { name: 'Padrão da Escola', hex: '#1E3A8A', images: ['assets/images/uni-kit.svg', 'assets/images/uni-camiseta.svg', 'assets/images/uni-calca.svg'] }
+      { name: 'Padrão da Escola', hex: '#1E3A8A', images: ['assets/images/uni-kit.svg', 'assets/images/uni-kit-costas.svg', 'assets/images/uni-camiseta.svg', 'assets/images/uni-calca.svg'] }
     ],
     description:
       'O kit mais procurado pelos pais no início do ano: resolve a semana inteira de aulas com economia imediata em relação às peças avulsas.',
@@ -318,10 +324,11 @@ window.STORE_PRODUCTS = [
       { text: 'logo inclusa', tone: 'rose' }
     ],
     image: 'assets/images/uni-grupo.jpg',
+    backImage: 'assets/images/uni-polo-costas.svg',
     sizes: ['PP', 'P', 'M', 'G', 'G1', 'G2', 'G3'],
     colors: [
-      { name: 'Grafite / Marinho', hex: '#454549', images: ['assets/images/uni-grupo.jpg', 'assets/images/uni-polo.svg'] },
-      { name: 'Preto Corporativo', hex: '#27272A', images: ['assets/images/uni-polo.svg'] }
+      { name: 'Grafite / Marinho', hex: '#454549', images: ['assets/images/uni-grupo.jpg', 'assets/images/uni-polo-costas.svg', 'assets/images/uni-polo.svg'] },
+      { name: 'Preto Corporativo', hex: '#27272A', images: ['assets/images/uni-polo.svg', 'assets/images/uni-polo-costas.svg'] }
     ],
     description:
       'Pacote corporativo ideal para pequenas e médias empresas padronizarem a equipe com visual profissional, estamparia ou bordado do logotipo.',
@@ -347,9 +354,10 @@ window.STORE_PRODUCTS = [
     cashback: 4.29,
     badges: [{ text: 'secagem rápida', tone: 'lilac' }],
     image: 'assets/images/uni-grupo.jpg',
+    backImage: 'assets/images/uni-camiseta-costas.svg',
     sizes: ['PP', 'P', 'M', 'G', 'G1', 'G2', 'G3'],
     colors: [
-      { name: 'Marinho / Grafite', hex: '#454549', images: ['assets/images/uni-grupo.jpg', 'assets/images/uni-camiseta.svg'] }
+      { name: 'Marinho / Grafite', hex: '#454549', images: ['assets/images/uni-grupo.jpg', 'assets/images/uni-camiseta-costas.svg', 'assets/images/uni-camiseta.svg'] }
     ],
     description:
       'Camiseta tecnológica leve e respirável para equipes de logística, entregas, oficinas, eventos, academias e obras.',

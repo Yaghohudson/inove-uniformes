@@ -301,6 +301,11 @@
       ? `<span class="product-old-price">${formatBRL(product.oldPrice)}</span>`
       : '';
     const installmentVal = formatBRL((product.priceCard || product.pricePix) / 6);
+    const secondGalleryImg = product.colors?.[0]?.images?.[1] || '';
+    const backImg = product.backImage || (secondGalleryImg && secondGalleryImg !== product.image ? secondGalleryImg : '');
+    const backImgHtml = backImg && backImg !== product.image
+      ? `<img class="img-back" src="${backImg}" alt="${product.name} - costas" decoding="async" />`
+      : '';
 
     return `
       <article class="product-card" data-product-name="${product.name.toLowerCase()} ${(product.category || '').toLowerCase()}">
@@ -312,12 +317,14 @@
             </svg>
           </button>
           <div class="editor-media-overlay">
-            <button type="button" class="editor-pill-action" data-edit-prod-photo="${product.id}">📷 Trocar foto</button>
+            <button type="button" class="editor-pill-action" data-edit-prod-photo="${product.id}">📷 Foto Frente</button>
+            <button type="button" class="editor-pill-action" data-edit-prod-back="${product.id}">📷 Foto Costas</button>
             <button type="button" class="editor-pill-action light" data-edit-prod-full="${product.id}">✏️ Editar peça</button>
             <a href="produto.html?id=${encodeURIComponent(product.id)}" class="editor-pill-action light">↗ Ver página</a>
           </div>
-          <a href="produto.html?id=${encodeURIComponent(product.id)}" style="display:block;width:100%;height:100%;">
-            <img src="${product.image}" alt="${product.name}" loading="lazy" />
+          <a href="produto.html?id=${encodeURIComponent(product.id)}" style="display:block;width:100%;height:100%;position:relative;">
+            <img class="img-front" src="${product.image}" alt="${product.name}" loading="lazy" />
+            ${backImgHtml}
           </a>
         </div>
         <a href="produto.html?id=${encodeURIComponent(product.id)}" class="product-title">${product.name}</a>
@@ -526,6 +533,9 @@
           <a href="conjuntos.html" class="mobile-nav-link">Kits Prontos</a>
           <a href="catalogo.html?cat=Uniforme%20Corporativo" class="mobile-nav-link">Uniformes para Empresas</a>
           <a href="carrinho.html" class="mobile-nav-link" style="font-weight:700;">Ver Sacola / Pedido</a>
+          <hr style="border:none;border-top:1px solid var(--border);" />
+          <button type="button" class="mobile-nav-link" style="text-align:left;font-weight:600;" onclick="StoreApp.closeAllOverlays();document.getElementById('open-wishlist-btn')?.click()">♥ Peças Favoritas</button>
+          <button type="button" class="mobile-nav-link" style="text-align:left;font-weight:600;" onclick="StoreApp.closeAllOverlays();document.getElementById('open-account-btn')?.click()">👤 Área do Cliente</button>
         </aside>
 
         <aside id="cart-drawer" class="cart-drawer">
@@ -567,7 +577,7 @@
             <button type="button" data-close-modal style="font-size:22px;">×</button>
           </div>
           <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">Complete o kit com outras peças da confecção:</p>
-          <div id="upsell-modal-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;"></div>
+          <div id="upsell-modal-cards" class="upsell-modal-grid"></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
             <button type="button" data-close-modal class="btn-rose-pill" style="width:100%;">Continuar escolhendo</button>
             <a href="carrinho.html" class="btn-sage-pill" style="width:100%;">Fechar pedido</a>
@@ -606,7 +616,7 @@
           </table>
           <form id="size-calc-form" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:grid;gap:10px;">
             <strong style="font-size:13px;">Sugestão rápida de tamanho:</strong>
-            <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;">
+            <div class="size-calc-grid">
               <input id="calc-height" type="number" placeholder="Altura (cm) ex: 145" required style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;" />
               <input id="calc-weight" type="number" placeholder="Peso (kg) ex: 38" required style="padding:8px 12px;border:1px solid var(--border);border-radius:8px;" />
               <button type="submit" class="btn-gold-pill">Calcular</button>
@@ -721,6 +731,24 @@
     header.addEventListener('mouseleave', closeAllMegas);
   }
 
+  function syncFixedTopOffset() {
+    const edBar = document.getElementById('editor-top-bar');
+    const edVisible = edBar && !edBar.classList.contains('hidden');
+    const edH = edVisible ? edBar.offsetHeight : 0;
+
+    const headerSlot = document.getElementById('shared-header-slot');
+    const lpTopbar = document.querySelector('.lp-topbar');
+    const activeHeader = headerSlot && headerSlot.innerHTML.trim() ? headerSlot : lpTopbar;
+
+    if (activeHeader) {
+      activeHeader.style.top = edH + 'px';
+      const totalTop = edH + activeHeader.offsetHeight;
+      document.body.style.paddingTop = totalTop + 'px';
+    } else {
+      document.body.style.paddingTop = edH + 'px';
+    }
+  }
+
   function initSharedShell() {
     injectSharedShellMarkup();
     bindHeaderMegaMenus();
@@ -800,6 +828,8 @@
     window.PixelTracker?.mount();
     window.PixelTracker?.track('PageView');
     window.VisualEditor?.init();
+    syncFixedTopOffset();
+    window.addEventListener('resize', syncFixedTopOffset);
   }
 
   window.StoreApp = {
