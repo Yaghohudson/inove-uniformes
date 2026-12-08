@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" fill="none">
+  <rect width="300" height="400" fill="#F6F6F8"/>
+  <ellipse cx="150" cy="342" rx="76" ry="12" fill="#27272A" fill-opacity="0.08"/>
+  <!-- Camisa Polo Piquet Grafite com detalhe Dourado INOVE -->
+  <path d="M96 96 L124 80 H176 L204 96 L256 138 L232 184 L206 164 V316 H94 V164 L68 184 L44 138 L96 96 Z" fill="#454549" stroke="#27272A" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Gola e peitilho -->
+  <path d="M122 80 L140 112 L150 98 L160 112 L178 80" fill="#323236" stroke="#F4C419" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M150 98 V144" stroke="#F4C419" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="150" cy="115" r="3" fill="#FFFFFF"/>
+  <circle cx="150" cy="132" r="3" fill="#FFFFFF"/>
+  <!-- Friso mangas -->
+  <path d="M49 144 L70 179" stroke="#F4C419" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M251 144 L230 179" stroke="#F4C419" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Selo bordado peito -->
+  <rect x="168" y="148" width="24" height="16" rx="4" fill="#F4C419"/>
+  <rect x="173" y="153" width="14" height="6" rx="2" fill="#27272A"/>
+  <text x="150" y="372" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#52525B">MALHA PIQUET PREMIUM</text>
+</svg>

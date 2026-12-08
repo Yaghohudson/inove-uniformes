@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" fill="none">
+  <rect width="300" height="400" fill="#F6F6F8"/>
+  <ellipse cx="150" cy="342" rx="76" ry="12" fill="#27272A" fill-opacity="0.08"/>
+  <!-- Camiseta Escolar Branca com Ribana Marinho e Detalhe Dourado -->
+  <path d="M96 96 L124 80 H176 L204 96 L254 138 L230 184 L206 164 V316 H94 V164 L70 184 L46 138 L96 96 Z" fill="#FFFFFF" stroke="#27272A" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Gola Marinho -->
+  <path d="M122 80 C130 98 140 104 150 104 C160 104 170 98 178 80" stroke="#1E3A8A" stroke-width="8" stroke-linecap="round"/>
+  <!-- Punhos mangas Marinho -->
+  <path d="M49 144 L71 180" stroke="#1E3A8A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M251 144 L229 180" stroke="#1E3A8A" stroke-width="8" stroke-linecap="round"/>
+  <!-- Brasão peito -->
+  <rect x="166" y="144" width="24" height="20" rx="5" fill="#1E3A8A"/>
+  <rect x="171" y="149" width="14" height="10" rx="2" fill="#F4C419"/>
+  <text x="150" y="372" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#52525B">100% ALGODÃO / PV ANTI-PILLING</text>
+</svg>

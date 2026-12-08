@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" fill="none">
+  <rect width="300" height="400" fill="#F6F6F8"/>
+  <ellipse cx="150" cy="304" rx="76" ry="11" fill="#27272A" fill-opacity="0.08"/>
+  <!-- Bermuda Escolar / Operacional -->
+  <path d="M84 110 H216 L236 274 H168 L150 202 L132 274 H64 L84 110 Z" fill="#454549" stroke="#27272A" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M83 130 H217" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.45"/>
+  <path d="M80 136 L68 268" stroke="#F4C419" stroke-width="6" stroke-linecap="round"/>
+  <path d="M220 136 L232 268" stroke="#F4C419" stroke-width="6" stroke-linecap="round"/>
+  <text x="150" y="352" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#52525B">BERMUDA HELANCA / TACTEL</text>
+</svg>
