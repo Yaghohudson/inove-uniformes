@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261208m" />
 </head>
 <body>
   <!-- Landing Page Limpa: Sem menus de distração para máxima conversão no Tráfego Pago -->
@@ -21,8 +21,8 @@
           <small style="color:#E4E4E7;">Confecção e Estamparia</small>
         </span>
       </a>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <a href="index.html" style="font-size:13px;color:#E4E4E7;font-weight:600;">Ver Vitrine</a>
+      <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+        <a href="index.html" style="font-size:12.5px;color:#E4E4E7;font-weight:600;white-space:nowrap;">Ver Vitrine</a>
         <a href="#lp-orcamento" class="btn-gold-pill" style="padding:8px 18px;font-size:12px;">Pedir Orçamento</a>
       </div>
     </div>
@@ -141,7 +141,11 @@
           <h2 class="section-title">Kits e Peças mais Procurados</h2>
           <a href="catalogo.html" class="section-link">ver catálogo completo</a>
         </div>
-        <div id="lp-featured-grid" class="product-grid"></div>
+        <div class="product-carousel-wrap">
+          <button type="button" class="carousel-arrow prev" data-carousel-prev="lp-featured-grid" aria-label="Anterior">‹</button>
+          <div id="lp-featured-grid" class="product-carousel-track"></div>
+          <button type="button" class="carousel-arrow next" data-carousel-next="lp-featured-grid" aria-label="Próximo">›</button>
+        </div>
       </div>
     </section>
 
@@ -190,10 +194,10 @@
 
   <div id="shared-footer-slot"></div>
 
-  <script src="assets/js/catalog.js"></script>
-  <script src="assets/js/pixel.js"></script>
-  <script src="assets/js/editor.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/catalog.js?v=20261208m"></script>
+  <script src="assets/js/pixel.js?v=20261208m"></script>
+  <script src="assets/js/editor.js?v=20261208m"></script>
+  <script src="assets/js/app.js?v=20261208m"></script>
   <script>
     (function () {
       const cfg = window.StoreData.getConfig();
@@ -269,7 +273,7 @@
       // Featured grid
       const featGrid = document.getElementById('lp-featured-grid');
       if (featGrid) {
-        featGrid.innerHTML = prods.slice(0, 4).map(window.StoreApp.renderProductCard).join('');
+        featGrid.innerHTML = prods.slice(0, 6).map(window.StoreApp.renderProductCard).join('');
         featGrid.querySelectorAll('[data-wish-id]').forEach((btn) => {
           btn.addEventListener('click', (e) => {
             e.preventDefault();

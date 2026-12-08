@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261208m" />
 </head>
 <body>
   <div id="shared-header-slot"></div>
@@ -148,16 +148,20 @@
         <h2 class="section-title">Outros Uniformes da Confecção</h2>
         <a href="catalogo.html" class="section-link">ver catálogo completo</a>
       </div>
-      <div id="related-grid" class="product-grid"></div>
+      <div class="product-carousel-wrap">
+        <button type="button" class="carousel-arrow prev" data-carousel-prev="related-grid" aria-label="Anterior">‹</button>
+        <div id="related-grid" class="product-carousel-track"></div>
+        <button type="button" class="carousel-arrow next" data-carousel-next="related-grid" aria-label="Próximo">›</button>
+      </div>
     </section>
   </main>
 
   <div id="shared-footer-slot"></div>
 
-  <script src="assets/js/catalog.js"></script>
-  <script src="assets/js/pixel.js"></script>
-  <script src="assets/js/editor.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/catalog.js?v=20261208m"></script>
+  <script src="assets/js/pixel.js?v=20261208m"></script>
+  <script src="assets/js/editor.js?v=20261208m"></script>
+  <script src="assets/js/app.js?v=20261208m"></script>
   <script>
     (function () {
       const cfg = window.StoreData.getConfig();
@@ -191,11 +195,25 @@
       let selectedColor = product.colors[0];
       let selectedSize = null;
 
-      function renderGallery(images) {
+      let activeGalleryImages = [];
+      let activeGalleryIdx = 0;
+
+      function setGalleryIndex(nextIdx) {
+        if (!activeGalleryImages.length) return;
+        activeGalleryIdx = (nextIdx + activeGalleryImages.length) % activeGalleryImages.length;
         const mainPhoto = document.getElementById('pdp-main-photo');
         const thumbs = document.getElementById('pdp-thumbs');
-        mainPhoto.src = images[0];
-        thumbs.innerHTML = images
+        mainPhoto.src = activeGalleryImages[activeGalleryIdx];
+        thumbs.querySelectorAll('.pdp-thumb').forEach((b, i) => b.classList.toggle('active', i === activeGalleryIdx));
+      }
+
+      function renderGallery(images) {
+        activeGalleryImages = images || [];
+        activeGalleryIdx = 0;
+        const mainPhoto = document.getElementById('pdp-main-photo');
+        const thumbs = document.getElementById('pdp-thumbs');
+        mainPhoto.src = activeGalleryImages[0] || '';
+        thumbs.innerHTML = activeGalleryImages
           .map(
             (src, idx) => `
           <button type="button" class="pdp-thumb ${idx === 0 ? 'active' : ''}" data-thumb-idx="${idx}">
@@ -204,11 +222,13 @@
           )
           .join('');
         thumbs.querySelectorAll('.pdp-thumb').forEach((btn, idx) => {
-          btn.addEventListener('click', () => {
-            mainPhoto.src = images[idx];
-            thumbs.querySelectorAll('.pdp-thumb').forEach((b, i) => b.classList.toggle('active', i === idx));
-          });
+          btn.addEventListener('click', () => setGalleryIndex(idx));
         });
+        window.StoreApp.enableSwipe?.(
+          mainPhoto.closest('.pdp-main-img'),
+          () => setGalleryIndex(activeGalleryIdx + 1),
+          () => setGalleryIndex(activeGalleryIdx - 1)
+        );
       }
 
       const colorWrap = document.getElementById('color-swatches');
@@ -329,7 +349,7 @@
 
       const relatedEl = document.getElementById('related-grid');
       if (relatedEl) {
-        relatedEl.innerHTML = prods.filter((p) => p.id !== product.id).slice(0, 4).map(window.StoreApp.renderProductCard).join('');
+        relatedEl.innerHTML = prods.filter((p) => p.id !== product.id).slice(0, 6).map(window.StoreApp.renderProductCard).join('');
         relatedEl.querySelectorAll('[data-wish-id]').forEach((btn) => {
           btn.addEventListener('click', (e) => {
             e.preventDefault();

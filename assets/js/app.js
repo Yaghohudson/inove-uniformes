@@ -749,7 +749,65 @@
     }
   }
 
+  function initCarousels() {
+    document.querySelectorAll('[data-carousel-next], [data-carousel-prev]').forEach((btn) => {
+      if (btn.dataset.carouselBound) return;
+      btn.dataset.carouselBound = '1';
+      btn.addEventListener('click', () => {
+        const isNext = Boolean(btn.dataset.carouselNext);
+        const track = document.getElementById(btn.dataset.carouselNext || btn.dataset.carouselPrev);
+        if (!track) return;
+        const step = Math.max(220, Math.round(track.clientWidth * 0.72));
+        if (isNext) {
+          if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 12) {
+            track.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            track.scrollBy({ left: step, behavior: 'smooth' });
+          }
+        } else {
+          if (track.scrollLeft <= 12) {
+            track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+          } else {
+            track.scrollBy({ left: -step, behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  }
+
+  function enableSwipe(el, onNext, onPrev) {
+    if (!el || el.dataset.swipeBound) return;
+    el.dataset.swipeBound = '1';
+    let startX = 0;
+    let startY = 0;
+    el.addEventListener(
+      'touchstart',
+      (e) => {
+        const t = e.changedTouches?.[0];
+        if (!t) return;
+        startX = t.clientX;
+        startY = t.clientY;
+      },
+      { passive: true }
+    );
+    el.addEventListener(
+      'touchend',
+      (e) => {
+        const t = e.changedTouches?.[0];
+        if (!t) return;
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) onNext?.();
+          else onPrev?.();
+        }
+      },
+      { passive: true }
+    );
+  }
+
   function initSharedShell() {
+    initCarousels();
     injectSharedShellMarkup();
     bindHeaderMegaMenus();
 
@@ -843,6 +901,8 @@
     openModal,
     closeAllOverlays,
     buildWhatsAppUrl,
+    initCarousels,
+    enableSwipe,
     initSharedShell,
     products,
     cfg
