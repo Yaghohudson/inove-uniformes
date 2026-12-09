@@ -303,12 +303,13 @@
     const installmentVal = formatBRL((product.priceCard || product.pricePix) / 6);
     const secondGalleryImg = product.colors?.[0]?.images?.[1] || '';
     const backImg = product.backImage || (secondGalleryImg && secondGalleryImg !== product.image ? secondGalleryImg : '');
-    const backImgHtml = backImg && backImg !== product.image
+    const hasBack = Boolean(backImg && backImg !== product.image);
+    const backImgHtml = hasBack
       ? `<img class="img-back" src="${backImg}" alt="${product.name} - costas" decoding="async" />`
       : '';
 
     return `
-      <article class="product-card" data-product-name="${product.name.toLowerCase()} ${(product.category || '').toLowerCase()}">
+      <article class="product-card${hasBack ? ' has-back-img' : ''}" data-product-name="${product.name.toLowerCase()} ${(product.category || '').toLowerCase()}">
         <div class="product-thumb-wrap editable-media-wrap">
           <div class="product-badges">${badgesHtml}</div>
           <button type="button" class="wishlist-btn ${isLiked ? 'liked' : ''}" aria-label="Favoritar" data-wish-id="${product.id}">
@@ -364,9 +365,9 @@
                 </svg>
               </button>
 
-              <a href="index.html" class="brand-wordmark">
+              <a href="index.html" class="brand-wordmark" aria-label="Inove — Confecção e Estamparia">
                 <span class="brand-text-stack">
-                  <strong data-brand-name>${(config.brandName || 'Inove').charAt(0).toUpperCase() + (config.brandName || 'Inove').slice(1).toLowerCase()}</strong>
+                  <img src="assets/images/inove-assinatura.png?v=20261209b" alt="Inove" class="brand-signature-img" data-brand-name />
                   <small>${config.tagline || 'Confecção e Estamparia'}</small>
                 </span>
               </a>
@@ -520,7 +521,10 @@
 
         <aside id="mobile-nav-drawer" class="mobile-nav-drawer">
           <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;">
-            <strong style="font-size:18px;">${config.brandName} Uniformes</strong>
+            <span class="brand-text-stack" style="align-items:flex-start;text-align:left;">
+              <img src="assets/images/inove-assinatura.png?v=20261209b" alt="Inove" class="brand-signature-img mobile-drawer" />
+              <small>${config.tagline || 'Confecção e Estamparia'}</small>
+            </span>
             <button type="button" id="mobile-menu-close" style="font-size:22px;">×</button>
           </div>
           <a href="landing.html" class="mobile-nav-link" style="color:var(--emerald-dark);font-weight:800;">⚡ Orçamento Rápido (Landing Page)</a>
@@ -805,8 +809,73 @@
     );
   }
 
+  let centerFocusRaf = 0;
+
+  function updateCenterFocusCards() {
+    centerFocusRaf = 0;
+    const cards = document.querySelectorAll('.product-card.has-back-img');
+    if (!cards.length) return;
+
+    const topEl = document.getElementById('shared-header-slot') || document.querySelector('.lp-topbar');
+    const topOffset = topEl ? Math.min(140, Math.round(topEl.getBoundingClientRect().height)) : 88;
+    const vw = window.innerWidth || document.documentElement.clientWidth;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const visibleH = Math.max(240, vh - topOffset);
+    const viewCenterX = vw * 0.5;
+    const viewCenterY = topOffset + visibleH * 0.48;
+    const maxDx = Math.max(135, vw * 0.3);
+    const maxDy = Math.max(165, visibleH * 0.38);
+
+    cards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0 || rect.bottom < topOffset || rect.top > vh || rect.right < 0 || rect.left > vw) {
+        card.classList.remove('is-center-focus');
+        return;
+      }
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      const inCenter = Math.abs(cx - viewCenterX) <= maxDx && Math.abs(cy - viewCenterY) <= maxDy;
+      card.classList.toggle('is-center-focus', inCenter);
+    });
+  }
+
+  function refreshCenterFocus() {
+    if (centerFocusRaf) return;
+    centerFocusRaf = window.requestAnimationFrame(updateCenterFocusCards);
+  }
+
+  function bindCenterFocusObserver() {
+    document.querySelectorAll('.product-carousel-track').forEach((track) => {
+      if (track.dataset.centerTrackBound) return;
+      track.dataset.centerTrackBound = '1';
+      track.addEventListener('scroll', refreshCenterFocus, { passive: true });
+    });
+
+    if (!window.__inoveCenterObserverBound) {
+      window.__inoveCenterObserverBound = true;
+      window.addEventListener('scroll', refreshCenterFocus, { passive: true });
+      window.addEventListener('resize', refreshCenterFocus, { passive: true });
+      window.addEventListener('load', refreshCenterFocus, { once: true });
+      const mainEl = document.querySelector('main');
+      if (mainEl && window.MutationObserver) {
+        const obs = new MutationObserver(() => {
+          document.querySelectorAll('.product-carousel-track').forEach((track) => {
+            if (!track.dataset.centerTrackBound) {
+              track.dataset.centerTrackBound = '1';
+              track.addEventListener('scroll', refreshCenterFocus, { passive: true });
+            }
+          });
+          refreshCenterFocus();
+        });
+        obs.observe(mainEl, { childList: true, subtree: true });
+      }
+    }
+    refreshCenterFocus();
+  }
+
   function initSharedShell() {
     initCarousels();
+    bindCenterFocusObserver();
     injectSharedShellMarkup();
     bindHeaderMegaMenus();
 
@@ -902,6 +971,7 @@
     buildWhatsAppUrl,
     initCarousels,
     enableSwipe,
+    refreshCenterFocus,
     initSharedShell,
     products,
     cfg

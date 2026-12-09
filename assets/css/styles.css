@@ -383,6 +383,18 @@ body.editor-mode .editor-add-card {
   line-height: 1;
 }
 
+.brand-signature-img {
+  height: 36px;
+  width: auto;
+  max-width: none;
+  display: block;
+  object-fit: contain;
+}
+
+.brand-signature-img.mobile-drawer {
+  height: 28px;
+}
+
 .brand-text-stack strong {
   font-family: 'Dancing Script', cursive;
   font-size: 31px;
@@ -393,12 +405,12 @@ body.editor-mode .editor-add-card {
 }
 
 .brand-text-stack small {
-  font-size: 8.5px;
+  font-size: 7.8px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .main-nav {
@@ -993,15 +1005,17 @@ body.editor-mode .editor-add-card {
   transform: scale(1.01);
 }
 
-.product-card:hover .product-thumb-wrap img.img-front,
-.product-card:focus-within .product-thumb-wrap img.img-front {
-  transform: scale(1.025);
-}
+@media (min-width: 769px) {
+  .product-card:hover .product-thumb-wrap img.img-front,
+  .product-card:focus-within .product-thumb-wrap img.img-front {
+    transform: scale(1.025);
+  }
 
-.product-card:hover .product-thumb-wrap img.img-back,
-.product-card:focus-within .product-thumb-wrap img.img-back {
-  opacity: 1;
-  transform: scale(1.025);
+  .product-card:hover .product-thumb-wrap img.img-back,
+  .product-card:focus-within .product-thumb-wrap img.img-back {
+    opacity: 1;
+    transform: scale(1.025);
+  }
 }
 
 .product-badges {
@@ -2516,13 +2530,17 @@ body.editor-mode .editor-add-card {
     align-items: center;
     overflow: hidden;
   }
+  .brand-signature-img {
+    height: 27px;
+  }
   .brand-text-stack strong {
     font-size: 25px;
     line-height: 1;
   }
   .brand-text-stack small {
-    font-size: 7.5px;
-    letter-spacing: 0.11em;
+    font-size: 6.8px;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2570,7 +2588,7 @@ body.editor-mode .editor-add-card {
     overflow: hidden;
   }
   .hero-slide {
-    min-height: 410px;
+    min-height: 490px;
     align-items: flex-end;
   }
   .hero-bg-img {
@@ -2633,40 +2651,61 @@ body.editor-mode .editor-add-card {
   .product-grid,
   .product-grid.cols-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
+  }
+  .product-thumb-wrap {
+    aspect-ratio: 9 / 15;
+  }
+  .product-card.has-back-img .product-thumb-wrap img.img-front {
+    opacity: 0;
+  }
+  .product-card.has-back-img .product-thumb-wrap img.img-back {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .product-card.has-back-img.is-center-focus .product-thumb-wrap img.img-front {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+  .product-card.has-back-img.is-center-focus .product-thumb-wrap img.img-back {
+    opacity: 0;
+    transform: scale(1.015);
   }
   .conjuntos-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 16px;
   }
   .product-title {
-    font-size: 13px;
+    font-size: 14px;
   }
   .product-pix-price {
-    font-size: 15px;
+    font-size: 16px;
   }
   .product-installment {
-    font-size: 11px;
+    font-size: 11.5px;
   }
   .product-carousel-track {
-    gap: 10px;
-    padding: 4px 12px 10px 2px;
+    gap: 14px;
+    padding: 4px 12px 12px 12px;
+    scroll-snap-type: x mandatory;
   }
   .product-carousel-track .product-card {
-    flex: 0 0 44%;
-    min-width: 142px;
-    max-width: 210px;
+    flex: 0 0 72%;
+    min-width: 225px;
+    max-width: 310px;
+    scroll-snap-align: center;
   }
   .product-carousel-track .editor-add-card {
-    flex: 0 0 44%;
-    min-width: 142px;
+    flex: 0 0 72%;
+    min-width: 225px;
+    scroll-snap-align: center;
   }
   .carousel-arrow {
     display: flex;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     font-size: 16px;
-    top: 34%;
+    top: 40%;
     background: rgba(255, 255, 255, 0.92);
   }
   .carousel-arrow.prev { left: 4px; }
@@ -2701,15 +2740,16 @@ body.editor-mode .editor-add-card {
     scroll-snap-align: start;
   }
   .category-banner-card {
-    flex: 0 0 82%;
-    min-width: 245px;
-    min-height: 210px;
-    padding: 20px;
+    flex: 0 0 84%;
+    min-width: 260px;
+    min-height: 290px;
+    padding: 22px;
     scroll-snap-align: start;
   }
   .insta-card {
-    flex: 0 0 43%;
-    min-width: 135px;
+    flex: 0 0 64%;
+    min-width: 210px;
+    aspect-ratio: 3 / 4;
     scroll-snap-align: start;
   }
   .lp-benefit-card {
@@ -2831,9 +2871,17 @@ body.editor-mode .editor-add-card {
 }
 
 @media (max-width: 480px) {
+  .brand-signature-img {
+    height: 24px;
+  }
   .brand-text-stack small {
-    font-size: 6.8px;
+    font-size: 6.2px;
     letter-spacing: 0.08em;
+  }
+  .product-carousel-track .product-card,
+  .product-carousel-track .editor-add-card {
+    flex: 0 0 74%;
+    min-width: 230px;
   }
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
