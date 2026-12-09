@@ -490,6 +490,7 @@
           updateConfigPatch((cfg) => {
             if (cfg.heroSlides && cfg.heroSlides[idx]) {
               cfg.heroSlides[idx].image = dataUrl;
+              delete cfg.heroSlides[idx].mobileImage;
             }
           });
         });

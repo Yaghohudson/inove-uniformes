@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261209c" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261209d" />
 </head>
 <body>
   <div id="shared-header-slot"></div>
@@ -116,10 +116,10 @@
 
   <div id="shared-footer-slot"></div>
 
-  <script src="assets/js/catalog.js?v=20261209c"></script>
-  <script src="assets/js/pixel.js?v=20261209c"></script>
-  <script src="assets/js/editor.js?v=20261209c"></script>
-  <script src="assets/js/app.js?v=20261209c"></script>
+  <script src="assets/js/catalog.js?v=20261209d"></script>
+  <script src="assets/js/pixel.js?v=20261209d"></script>
+  <script src="assets/js/editor.js?v=20261209d"></script>
+  <script src="assets/js/app.js?v=20261209d"></script>
   <script>
     (function () {
       const cfg = window.StoreData.getConfig();
@@ -138,24 +138,32 @@
           .map(
             (s, i) => `
           <div class="hero-slide ${i === 0 ? 'active' : ''} editable-media-wrap">
-            <img src="${s.image}" alt="${s.title}" class="hero-bg-img" />
+            <picture>
+              ${s.mobileImage ? `<source media="(max-width: 768px)" srcset="${s.mobileImage}" />` : ''}
+              <img src="${s.image}" alt="${s.title}" class="hero-bg-img" />
+            </picture>
             <div class="hero-overlay"></div>
+            ${s.marginNote ? `<span class="hero-margin-note">${s.marginNote}</span>` : ''}
             <div class="editor-media-overlay" style="justify-content:flex-end;align-items:flex-end;padding:24px;">
               <button type="button" class="editor-pill-action" data-edit-hero-img="${i}">📷 Trocar foto do banner</button>
             </div>
-            <div class="container">
-              <div class="hero-content">
-                <span class="hero-tag">${s.tag}</span>
-                <h1 class="hero-title">${s.title}
+            <div class="container hero-avvi-container">
+              <div class="hero-content hero-avvi-content">
+                <span class="hero-tag hero-avvi-kicker">${s.tag}</span>
+                <h1 class="hero-title hero-avvi-title">${s.title}
                   <button type="button" class="editor-text-trigger" data-edit-hero-text="${i}">✏️ Editar texto</button>
                 </h1>
-                <p class="hero-subtitle">${s.subtitle}</p>
-                <div class="hero-cta-row">
-                  <a href="${s.ctaHref}" class="btn-sage-pill">${s.ctaText}</a>
-                  <a href="catalogo.html" class="btn-outline-pill">Ver Catálogo</a>
-                </div>
+                ${
+                  s.priceInt
+                    ? `<div class="hero-avvi-price-row">
+                         <span class="hero-avvi-por">${s.priceLabel || 'POR R$'}</span>
+                         <strong class="hero-avvi-price-big">${s.priceInt}</strong><sup class="hero-avvi-cents">${s.priceCents || ''}</sup>
+                       </div>`
+                    : `<p class="hero-subtitle hero-avvi-subtitle">${s.subtitle || ''}</p>`
+                }
               </div>
             </div>
+            <a href="${s.ctaHref}" class="hero-shop-link">${s.ctaText}</a>
           </div>`
           )
           .join('');

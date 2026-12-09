@@ -26,20 +26,30 @@ window.STORE_CONFIG = {
   },
   heroSlides: [
     {
-      tag: 'Volta às Aulas • Confecção Própria',
-      title: 'Kits de Uniforme Escolar direto da fábrica',
-      subtitle: 'Camisetas, polos, moletons e calças com tecido durável, entrega na escola e tabela completa do 2 ao G3.',
-      ctaText: 'ORÇAMENTO RÁPIDO',
+      tag: 'KIT VOLTA ÀS AULAS',
+      title: '3 Peças Escolares',
+      priceLabel: 'POR R$',
+      priceInt: '149',
+      priceCents: ',90',
+      subtitle: 'Camisetas, polos e moletons direto da fábrica com tabela completa do 2 ao G3.',
+      marginNote: '*CONFECÇÃO PRÓPRIA E ESTAMPARIA',
+      ctaText: 'VER UNIFORMES',
       ctaHref: 'landing.html',
-      image: 'assets/images/hero-uniformes.jpg'
+      image: 'assets/images/hero-avvi-escolar-desktop.jpg',
+      mobileImage: 'assets/images/hero-avvi-escolar-mobile.jpg'
     },
     {
-      tag: 'Para Empresas e Escolas',
-      title: 'Uniformes Corporativos com a cara da sua marca',
-      subtitle: 'Camisas polo piquet, dry-fit operacional e jaquetas personalizadas em serigrafia, DTF ou bordado.',
-      ctaText: 'VER UNIFORMES',
+      tag: 'EMPRESAS & COLÉGIOS',
+      title: 'Kits de Uniformes',
+      priceLabel: 'A PARTIR DE R$',
+      priceInt: '149',
+      priceCents: ',90',
+      subtitle: 'Polos piquet, dry-fit operacional e agasalhos personalizados com sua logomarca.',
+      marginNote: '*ATENDIMENTO ESCOLAR E CNPJ',
+      ctaText: 'ORÇAMENTO RÁPIDO',
       ctaHref: 'catalogo.html?cat=Uniforme%20Corporativo',
-      image: 'assets/images/uni-grupo.jpg'
+      image: 'assets/images/hero-avvi-empresa-desktop.jpg',
+      mobileImage: 'assets/images/hero-avvi-empresa-mobile.jpg'
     }
   ],
   editorialBanner: {
