@@ -365,9 +365,8 @@
               </button>
 
               <a href="index.html" class="brand-wordmark">
-                <img src="${config.logoUrl || 'assets/images/logo-inove.jpg'}" alt="Logo ${config.brandName}" class="brand-logo-img" />
                 <span class="brand-text-stack">
-                  <strong data-brand-name>${config.brandName}</strong>
+                  <strong data-brand-name>${(config.brandName || 'Inove').charAt(0).toUpperCase() + (config.brandName || 'Inove').slice(1).toLowerCase()}</strong>
                   <small>${config.tagline || 'Confecção e Estamparia'}</small>
                 </span>
               </a>
